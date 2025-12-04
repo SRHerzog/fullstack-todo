@@ -126,7 +126,6 @@ describe('TodoItem', () => {
     render(<TodoItem todo={mockTodo} />, { preloadedState: defaultState })
 
     await user.click(screen.getByRole('button', { name: /edit test todo/i }))
-    // Use getAllByRole and find the actual button element (not the li wrapper)
     const cancelButtons = screen.getAllByRole('button', { name: /cancel/i })
     const cancelButton = cancelButtons.find(btn => btn.tagName === 'BUTTON')
     await user.click(cancelButton!)
@@ -147,7 +146,6 @@ describe('TodoItem', () => {
     await user.clear(titleInput)
     await user.type(titleInput, 'Updated Todo')
 
-    // Use getAllByRole and find the actual button element (not the li wrapper)
     const submitButtons = screen.getAllByRole('button', { name: /submit/i })
     const submitButton = submitButtons.find(btn => btn.tagName === 'BUTTON')
     await user.click(submitButton!)
@@ -165,7 +163,6 @@ describe('TodoItem', () => {
     const { store } = render(<TodoItem todo={mockTodo} />, { preloadedState: defaultState })
 
     await user.click(screen.getByRole('button', { name: /edit test todo/i }))
-    // Use getAllByRole and find the actual button element (not the li wrapper)
     const submitButtons = screen.getAllByRole('button', { name: /submit/i })
     const submitButton = submitButtons.find(btn => btn.tagName === 'BUTTON')
     await user.click(submitButton!)
@@ -247,7 +244,6 @@ describe('TodoItem', () => {
       expect(screen.getByText('Deleting…')).toBeInTheDocument()
     })
 
-    // Resolve the promise and wait for the component to update
     await act(async () => {
       resolveDelete!({ message: 'Todo removed successfully' })
     })

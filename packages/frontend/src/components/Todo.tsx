@@ -16,19 +16,18 @@ export default function TodoItem({ todo }: Props) {
   const [editing, setEditing] = useState(false)
 
   const handleToggle = useCallback(async () => {
-    setLoading((prev) => {
-      if (prev) return prev
-      updateTodo(todo.id, {
+    setLoading(true)
+    try {
+      await updateTodo(todo.id, {
         ...todo,
         complete: !todo.complete,
       })
-        .then(() => dispatch(toggleCompletion(todo.id)))
-        .catch(() => {
-          dispatch(displayError('Failed to toggle todo completion.'))
-        })
-        .finally(() => setLoading(false))
-      return true
-    })
+      dispatch(toggleCompletion(todo.id))
+    } catch {
+      dispatch(displayError('Failed to toggle todo completion.'))
+    } finally {
+      setLoading(false)
+    }
   }, [todo, dispatch])
 
   const handleEditSubmit = useCallback(async (
@@ -38,7 +37,9 @@ export default function TodoItem({ todo }: Props) {
     dueDate: number
   ) => {
     setLoading(true)
+
     try {
+      console.log('Toggling todo completion status')
       await updateTodo(todo.id, {
         ...todo,
         title,
