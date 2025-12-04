@@ -39,7 +39,6 @@ export default function TodoItem({ todo }: Props) {
     setLoading(true)
 
     try {
-      console.log('Toggling todo completion status')
       await updateTodo(todo.id, {
         ...todo,
         title,
